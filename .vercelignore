@@ -1,7 +1,7 @@
-node_modules
-.next
-out
-data
+/node_modules
+/.next
+/out
+/data
 site.zip
 .env*.local
-.netlify
+/.netlify
