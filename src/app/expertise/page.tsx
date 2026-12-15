@@ -1,21 +1,18 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { Navbar } from "@/components/Navbar";
 import { TechnologyGrid } from "@/components/TechnologyGrid";
 import { Footer } from "@/components/Footer";
-import { VerificationNoticeModal } from "@/components/VerificationNoticeModal";
 
 export default function ExpertisePage() {
-  const [auditModalOpen, setAuditModalOpen] = useState(false);
-
   return (
     <div className="flex flex-col min-h-screen bg-midnight text-brandwhite">
-      <Navbar onOpenAudit={() => setAuditModalOpen(true)} />
-      
+      <Navbar />
+
       <main className="flex-1 pt-24">
         <div className="py-12 bg-gradient-to-b from-midnight-deep to-midnight border-b border-white/5">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="w-[95%] max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
             <span className="text-xs font-bold uppercase tracking-widest text-techteal">
               Domain &amp; Technology
             </span>
@@ -23,7 +20,8 @@ export default function ExpertisePage() {
               Engineering Expertise
             </h1>
             <p className="mt-4 text-secondarygrey text-base sm:text-lg max-w-3xl leading-relaxed">
-              Automotive Engineering, Product Development, Digital Manufacturing, ADAS, and Data Science.
+              Maritime Digitalization, Automotive Engineering, Product Development, Digital
+              Manufacturing, ADAS, and Data Science.
             </p>
           </div>
         </div>
@@ -31,11 +29,7 @@ export default function ExpertisePage() {
         <TechnologyGrid />
       </main>
 
-      <Footer onOpenAudit={() => setAuditModalOpen(true)} />
-      <VerificationNoticeModal
-        isOpen={auditModalOpen}
-        onClose={() => setAuditModalOpen(false)}
-      />
+      <Footer />
     </div>
   );
 }

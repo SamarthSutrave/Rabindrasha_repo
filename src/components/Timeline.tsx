@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import Image from "next/image";
 import {
   Briefcase,
@@ -8,21 +8,27 @@ import {
   MapPin,
   ChevronDown,
   ChevronUp,
-  AlertCircle,
-  CheckCircle2,
-  Building2,
   Layers,
+  Building2,
 } from "lucide-react";
-import { PROFILE_DATA, CareerRole } from "@/data/profileData";
+import { CareerRole } from "@/lib/cmsTypes";
+import { useCmsData } from "@/context/CmsContext";
+import { sortLatestFirst } from "@/lib/dateUtils";
+import { LightboxItem, MediaLightbox, MediaPreviewStrip } from "./MediaLightbox";
 
-interface TimelineProps {
-  onOpenAudit?: () => void;
-}
+export const Timeline: React.FC = () => {
+  const { cmsData } = useCmsData();
+  const [lightboxItems, setLightboxItems] = useState<LightboxItem[]>([]);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-export const Timeline: React.FC<TimelineProps> = ({ onOpenAudit }) => {
-  // Keep first item expanded by default
+  const sortedExperience = useMemo(
+    () => sortLatestFirst(cmsData.experience, (r) => r.period),
+    [cmsData.experience]
+  );
+
   const [expandedRoles, setExpandedRoles] = useState<Record<string, boolean>>({
-    "tt-chief-engineer-recent": true,
+    "irs-cto": true,
+    "cems-advisory": true,
   });
 
   const toggleExpand = (id: string) => {
@@ -32,31 +38,56 @@ export const Timeline: React.FC<TimelineProps> = ({ onOpenAudit }) => {
     }));
   };
 
+  const openLightbox = (items: LightboxItem[], index: number) => {
+    setLightboxItems(items);
+    setLightboxIndex(index);
+  };
+
   return (
-    <section id="experience" className="py-24 bg-midnight text-brandwhite relative overflow-hidden">
+    <section
+      id="experience"
+      className="py-24 bg-midnight text-brandwhite relative overflow-hidden"
+    >
       {/* Background Decorative Grid */}
       <div className="absolute inset-0 bg-grid-pattern opacity-15 pointer-events-none" />
       <div className="absolute top-1/3 left-0 w-80 h-80 bg-ocean/15 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+      <div className="relative z-10 w-[95%] max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-20">
+        <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-techteal/10 border border-techteal/20 text-xs font-bold tracking-widest text-techteal uppercase mb-4">
-            Professional Experience Record
+            Professional Experience
           </div>
           <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
-            Over Three Decades of Engineering Leadership
+            Over Three Decades of Engineering &amp; Technology Leadership
           </h2>
           <p className="mt-4 text-secondarygrey text-sm sm:text-base leading-relaxed">
-            Directly sourced from verified public career records at Tata Technologies and Tata Motors.
-            Milestones and tenure indicators carry explicit audit status notes for stakeholder confirmation.
+            Executive leadership spanning maritime digitalization at Indian Register of Shipping,
+            maritime advisory governance at CEMS, and 27 years at Tata Technologies following early
+            automotive engineering at Tata Motors.
           </p>
         </div>
 
-        {/* Top Company Summary Overview */}
-        <div className="mb-12 p-6 rounded-2xl bg-deepblue/80 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-card-dark">
-          <div className="flex items-center gap-4">
+        {/* Executive Tenure Highlights Banner */}
+        <div className="max-w-6xl mx-auto mb-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="p-6 rounded-2xl bg-deepblue/85 border border-techteal/30 flex items-center gap-4 shadow-card-dark">
+            <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-ocean to-techteal text-white font-display font-bold text-lg flex items-center justify-center shrink-0 shadow-glow-teal">
+              IRS
+            </div>
+            <div>
+              <div className="text-[11px] font-bold uppercase tracking-wider text-techteal">
+                Current Position · 03/2024 – Present
+              </div>
+              <div className="font-display font-bold text-lg text-white">
+                Indian Register of Shipping
+              </div>
+              <div className="text-xs text-secondarygrey">
+                Chief Technology Officer · Mumbai, Maharashtra, India (On-site)
+              </div>
+            </div>
+          </div>
+
+          <div className="p-6 rounded-2xl bg-deepblue/80 border border-white/10 flex items-center gap-4 shadow-card-dark">
             <div className="w-14 h-14 rounded-xl bg-white p-2.5 flex items-center justify-center shrink-0 shadow-sm">
               <Image
                 src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Tata_logo.svg"
@@ -67,42 +98,30 @@ export const Timeline: React.FC<TimelineProps> = ({ onOpenAudit }) => {
               />
             </div>
             <div>
+              <div className="text-[11px] font-bold uppercase tracking-wider text-ocean-light">
+                Cumulative Tenure · 27 Years
+              </div>
               <div className="font-display font-bold text-lg text-white">
                 Tata Technologies
               </div>
               <div className="text-xs text-secondarygrey">
-                Full-time Employment · 25 years 4 months (published tenure record)
+                04/1997 – 03/2024 · Strategic Projects &amp; Global Engineering Practice
               </div>
             </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={onOpenAudit}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-xs text-secondarygrey hover:text-techteal hover:border-techteal/40 transition-colors"
-            >
-              <AlertCircle className="w-3.5 h-3.5 text-gold" />
-              <span>Tenure Verification Status</span>
-            </button>
           </div>
         </div>
 
         {/* Vertical Career Timeline Container */}
-        <div className="relative pl-6 sm:pl-10">
-          
-          {/* Animated Connecting Vertical SVG Line */}
+        <div className="max-w-6xl mx-auto relative pl-6 sm:pl-10">
           <div className="absolute left-[15px] sm:left-[23px] top-6 bottom-6 w-[2px] bg-gradient-to-b from-techteal via-ocean to-violet opacity-60" />
 
-          {/* Timeline Milestones */}
-          <div className="space-y-10">
-            {PROFILE_DATA.experience.map((role: CareerRole, index: number) => {
-              const isExpanded = expandedRoles[role.id];
+          <div className="space-y-8">
+            {sortedExperience.map((role: CareerRole, index: number) => {
+              const isExpanded = Boolean(expandedRoles[role.id]);
               const isFirst = index === 0;
 
               return (
                 <div key={role.id} className="relative group">
-                  
                   {/* Timeline Node Dot */}
                   <div
                     className={`absolute -left-[30px] sm:-left-[38px] top-6 w-8 h-8 rounded-full border-2 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 ${
@@ -122,7 +141,7 @@ export const Timeline: React.FC<TimelineProps> = ({ onOpenAudit }) => {
                         : "bg-deepblue/60 border-white/10 hover:border-white/20"
                     }`}
                   >
-                    {/* Header Bar (Always Clickable) */}
+                    {/* Header Bar */}
                     <div
                       onClick={() => toggleExpand(role.id)}
                       className="p-6 sm:p-7 cursor-pointer flex flex-col md:flex-row md:items-center justify-between gap-4 select-none"
@@ -136,16 +155,13 @@ export const Timeline: React.FC<TimelineProps> = ({ onOpenAudit }) => {
                           <span className="text-xs text-secondarygrey">
                             {role.employmentType}
                           </span>
-                          {role.verificationStatus === "needs_date_verification" ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gold/10 text-gold border border-gold/30">
-                              <AlertCircle className="w-3 h-3" />
-                              <span>Verify Dates</span>
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-techteal/10 text-techteal border border-techteal/30">
-                              <CheckCircle2 className="w-3 h-3" />
-                              <span>Documented</span>
-                            </span>
+                          {role.workplaceType && (
+                            <>
+                              <span className="text-white/20">•</span>
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-ocean/20 text-ocean-light border border-ocean/30">
+                                {role.workplaceType}
+                              </span>
+                            </>
                           )}
                         </div>
 
@@ -154,11 +170,13 @@ export const Timeline: React.FC<TimelineProps> = ({ onOpenAudit }) => {
                         </h3>
 
                         <div className="flex flex-wrap items-center gap-y-1 gap-x-4 text-xs text-secondarygrey/90 pt-1">
-                          <span className="inline-flex items-center gap-1.5">
+                          <span className="inline-flex items-center gap-1.5 font-mono">
                             <Calendar className="w-3.5 h-3.5 text-ocean-light" />
                             <span>{role.period}</span>
                             {role.duration && (
-                              <span className="text-secondarygrey/60">({role.duration})</span>
+                              <span className="text-secondarygrey/65 font-sans">
+                                ({role.duration})
+                              </span>
                             )}
                           </span>
 
@@ -171,7 +189,6 @@ export const Timeline: React.FC<TimelineProps> = ({ onOpenAudit }) => {
                         </div>
                       </div>
 
-                      {/* Expand / Collapse Button */}
                       <button
                         type="button"
                         aria-label={isExpanded ? "Collapse role" : "Expand role"}
@@ -188,28 +205,27 @@ export const Timeline: React.FC<TimelineProps> = ({ onOpenAudit }) => {
                     {/* Expandable Content Body */}
                     {isExpanded && (
                       <div className="px-6 pb-6 sm:px-7 sm:pb-7 pt-2 border-t border-white/5 space-y-6 animate-in fade-in duration-200">
-                        {/* Role Summary */}
                         <p className="text-sm text-secondarygrey leading-relaxed">
                           {role.summary}
                         </p>
 
-                        {/* Responsibilities */}
-                        <div>
-                          <h4 className="text-xs font-bold uppercase tracking-wider text-white/90 mb-3 flex items-center gap-2">
-                            <Layers className="w-3.5 h-3.5 text-techteal" />
-                            <span>Published Key Responsibilities:</span>
-                          </h4>
-                          <ul className="space-y-2 text-xs sm:text-sm text-secondarygrey">
-                            {role.responsibilities.map((resp, i) => (
-                              <li key={i} className="flex items-start gap-2.5">
-                                <span className="w-1.5 h-1.5 rounded-full bg-techteal mt-2 shrink-0" />
-                                <span>{resp}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
+                        {role.responsibilities && role.responsibilities.length > 0 && (
+                          <div>
+                            <h4 className="text-xs font-bold uppercase tracking-wider text-white/90 mb-3 flex items-center gap-2">
+                              <Layers className="w-3.5 h-3.5 text-techteal" />
+                              <span>Key Responsibilities &amp; Focus:</span>
+                            </h4>
+                            <ul className="space-y-2 text-xs sm:text-sm text-secondarygrey">
+                              {role.responsibilities.map((resp, i) => (
+                                <li key={i} className="flex items-start gap-2.5">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-techteal mt-2 shrink-0" />
+                                  <span>{resp}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
 
-                        {/* Skills and Domain Tags */}
                         {role.skills && role.skills.length > 0 && (
                           <div>
                             <div className="text-[11px] font-semibold uppercase tracking-wider text-secondarygrey/70 mb-2">
@@ -228,16 +244,20 @@ export const Timeline: React.FC<TimelineProps> = ({ onOpenAudit }) => {
                           </div>
                         )}
 
-                        {/* Audit Verification Footnote */}
-                        {role.verificationNote && (
-                          <div className="p-3.5 rounded-xl bg-midnight/60 border border-gold/20 flex items-start gap-2.5 text-xs text-gold/90">
-                            <AlertCircle className="w-4 h-4 text-gold shrink-0 mt-0.5" />
-                            <div>
-                              <strong className="font-semibold">Verification Audit Note:</strong>{" "}
-                              {role.verificationNote}
+                        {(role.photos?.length || role.videos?.length) ? (
+                          <div>
+                            <div className="text-[11px] font-semibold uppercase tracking-wider text-secondarygrey/70 mb-2.5 flex items-center gap-1.5">
+                              <Building2 className="w-3.5 h-3.5 text-techteal" />
+                              <span>Supporting Photographs &amp; Media</span>
                             </div>
+                            <MediaPreviewStrip
+                              photos={role.photos}
+                              videos={role.videos}
+                              title={`${role.title} — ${role.company}`}
+                              onSelectMedia={openLightbox}
+                            />
                           </div>
-                        )}
+                        ) : null}
                       </div>
                     )}
                   </div>
@@ -246,8 +266,14 @@ export const Timeline: React.FC<TimelineProps> = ({ onOpenAudit }) => {
             })}
           </div>
         </div>
-
       </div>
+
+      <MediaLightbox
+        items={lightboxItems}
+        currentIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onNavigate={setLightboxIndex}
+      />
     </section>
   );
 };

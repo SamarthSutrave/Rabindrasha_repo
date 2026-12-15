@@ -27,7 +27,7 @@ export default function NotFound() {
 
           <p className="text-sm text-secondarygrey leading-relaxed">
             The requested page or resource could not be located in this directory. 
-            Please return to the main platform or explore the verified experience timeline.
+            Please return to the main platform or explore the experience timeline.
           </p>
 
           <div className="pt-4 flex flex-wrap items-center justify-center gap-3">

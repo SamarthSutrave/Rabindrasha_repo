@@ -1,17 +1,35 @@
 "use client";
 
-import React from "react";
+import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import { GraduationCap, Award, Calendar, BookOpen, Trophy } from "lucide-react";
-import { PROFILE_DATA } from "@/data/profileData";
+import { useCmsData } from "@/context/CmsContext";
+import { sortLatestFirst } from "@/lib/dateUtils";
+import { LightboxItem, MediaLightbox, MediaPreviewStrip } from "./MediaLightbox";
 
 export const EducationSection: React.FC = () => {
+  const { cmsData } = useCmsData();
+  const [lightboxItems, setLightboxItems] = useState<LightboxItem[]>([]);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  const sortedEducation = useMemo(
+    () => sortLatestFirst(cmsData.education, (e) => e.period),
+    [cmsData.education]
+  );
+
+  const openLightbox = (items: LightboxItem[], index: number) => {
+    setLightboxItems(items);
+    setLightboxIndex(index);
+  };
+
   return (
-    <section id="education" className="py-24 bg-lightbg text-midnight relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+    <section
+      id="education"
+      className="py-24 bg-lightbg text-midnight relative overflow-hidden"
+    >
+      <div className="w-[95%] max-w-[1800px] mx-auto px-3 sm:px-5 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-midnight/5 border border-midnight/10 text-xs font-bold tracking-widest text-ocean uppercase mb-4">
             Academic Grounding
           </div>
@@ -19,14 +37,14 @@ export const EducationSection: React.FC = () => {
             Distinguished Educational Foundations
           </h2>
           <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
-            Rigorous academic grounding in Mechanical Engineering paired with advanced postgraduate 
+            Rigorous academic grounding in Mechanical Engineering paired with advanced postgraduate
             specialisation in Data Science, Computational Intelligence, and Autonomous Systems.
           </p>
         </div>
 
         {/* Education Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {PROFILE_DATA.education.map((edu) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+          {sortedEducation.map((edu) => (
             <div
               key={edu.id}
               className="relative rounded-2xl bg-white border border-slate-200 p-8 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
@@ -67,7 +85,7 @@ export const EducationSection: React.FC = () => {
                   <div className="text-xl font-bold text-slate-900 group-hover:text-ocean transition-colors">
                     {edu.qualification}
                   </div>
-                  
+
                   {edu.associatedArea && (
                     <div className="text-xs font-medium text-slate-500 mt-1">
                       Focus: {edu.associatedArea}
@@ -77,7 +95,7 @@ export const EducationSection: React.FC = () => {
 
                 {/* Timeline & Grade Badge */}
                 <div className="flex flex-wrap items-center gap-3 py-3 border-y border-slate-100 text-xs">
-                  <span className="inline-flex items-center gap-1.5 text-slate-500 font-medium">
+                  <span className="inline-flex items-center gap-1.5 text-slate-500 font-mono font-medium">
                     <Calendar className="w-3.5 h-3.5 text-ocean" />
                     <span>{edu.period}</span>
                   </span>
@@ -126,15 +144,28 @@ export const EducationSection: React.FC = () => {
                 )}
               </div>
 
-              {/* Verified Institutional Record Note */}
-              <div className="mt-6 pt-4 border-t border-slate-100 text-[11px] text-slate-400 font-mono">
-                Verified Institutional Educational Record
-              </div>
+              {(edu.photos?.length || edu.videos?.length) ? (
+                <div className="mt-6 pt-4 border-t border-slate-100">
+                  <MediaPreviewStrip
+                    photos={edu.photos}
+                    videos={edu.videos}
+                    title={edu.institution}
+                    onSelectMedia={openLightbox}
+                    compact
+                  />
+                </div>
+              ) : null}
             </div>
           ))}
         </div>
-
       </div>
+
+      <MediaLightbox
+        items={lightboxItems}
+        currentIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onNavigate={setLightboxIndex}
+      />
     </section>
   );
 };

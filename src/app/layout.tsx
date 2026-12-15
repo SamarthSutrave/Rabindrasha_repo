@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
+import { CmsProvider } from "@/context/CmsContext";
+import { AUTHENTIC_MEDIA, PROFILE_DATA } from "@/data/profileData";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -15,15 +17,23 @@ const outfit = Outfit({
   display: "swap",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://rabindrasah.com";
+
 export const metadata: Metadata = {
-  title: "Rabindra Sah | Engineering & Technology Leader",
+  metadataBase: new URL(siteUrl),
+  title:
+    "Rabindra Sah | Chief Technology Officer — Indian Register of Shipping | Engineering & Technology Leader",
   description:
-    "Engineering Ideas. Enabling Innovation. Shaping the Future. Rabindra Sah is an engineering and technology professional with over three decades of experience across automotive engineering, product development, manufacturing and digital transformation.",
+    "Engineering Ideas. Enabling Innovation. Shaping the Future. Rabindra Sah is Chief Technology Officer at the Indian Register of Shipping with over three decades of executive leadership across maritime digitalization, automotive engineering, product development, manufacturing, and digital transformation.",
   keywords: [
     "Rabindra Sah",
+    "Chief Technology Officer",
+    "Indian Register of Shipping",
+    "CEMS Maritime",
     "Chief Engineer",
     "Tata Technologies",
     "Tata Motors",
+    "Maritime Digitalization",
     "Automotive Engineering",
     "Digital Transformation",
     "Autonomous Vehicles",
@@ -34,19 +44,22 @@ export const metadata: Metadata = {
     "NIT Patna",
     "DGCA Remote Pilot Licence",
   ],
-  authors: [{ name: "Rabindra Sah", url: "https://rabindrasah.com" }],
+  authors: [{ name: "Rabindra Sah", url: siteUrl }],
+  alternates: {
+    canonical: siteUrl,
+  },
   openGraph: {
-    title: "Rabindra Sah | Engineering & Technology Leader",
+    title: "Rabindra Sah | Chief Technology Officer & Technology Leader",
     description:
-      "Engineering Ideas. Enabling Innovation. Shaping the Future. Over 30 years driving automotive engineering, digital manufacturing, and autonomous vehicle simulation.",
-    url: "https://rabindrasah.com",
+      "Engineering Ideas. Enabling Innovation. Shaping the Future. Chief Technology Officer at Indian Register of Shipping driving maritime digitalization, automotive innovation, and Industry 4.0 transformation.",
+    url: siteUrl,
     siteName: "Rabindra Sah",
     images: [
       {
-        url: "https://rabindrasah.com/wp-content/uploads/2026/03/Rabindra-Sah-400x400-1.webp",
+        url: AUTHENTIC_MEDIA.portraitPrimary,
         width: 400,
         height: 400,
-        alt: "Rabindra Sah",
+        alt: "Rabindra Sah — Chief Technology Officer",
       },
     ],
     locale: "en_US",
@@ -54,12 +67,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rabindra Sah | Engineering & Technology Leader",
+    title: "Rabindra Sah | Chief Technology Officer & Technology Leader",
     description:
       "Engineering Ideas. Enabling Innovation. Shaping the Future.",
-    images: [
-      "https://rabindrasah.com/wp-content/uploads/2026/03/Rabindra-Sah-400x400-1.webp",
-    ],
+    images: [AUTHENTIC_MEDIA.portraitPrimary],
   },
   robots: {
     index: true,
@@ -72,11 +83,47 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const personSchema = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: PROFILE_DATA.brand.fullName,
+    jobTitle: "Chief Technology Officer",
+    worksFor: {
+      "@type": "Organization",
+      name: "Indian Register of Shipping",
+    },
+    alumniOf: [
+      {
+        "@type": "CollegeOrUniversity",
+        name: "BITS Pilani",
+      },
+      {
+        "@type": "CollegeOrUniversity",
+        name: "National Institute of Technology, Patna",
+      },
+    ],
+    url: siteUrl,
+    image: AUTHENTIC_MEDIA.portraitPrimary,
+    sameAs: [
+      PROFILE_DATA.socialLinks.linkedin,
+      PROFILE_DATA.socialLinks.youtube,
+      PROFILE_DATA.socialLinks.xTwitter,
+      PROFILE_DATA.socialLinks.instagram,
+      PROFILE_DATA.socialLinks.facebook,
+    ],
+  };
+
   return (
     <html lang="en" className={`${inter.variable} ${outfit.variable} scroll-smooth`}>
-      <body className="bg-midnight text-brandwhite selection:bg-techteal selection:text-midnight min-h-screen flex flex-col font-sans">
-        {children}
-        <FloatingWhatsApp />
+      <body className="bg-midnight text-brandwhite selection:bg-techteal selection:text-midnight min-h-screen flex flex-col font-sans overflow-x-hidden">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        />
+        <CmsProvider>
+          {children}
+          <FloatingWhatsApp />
+        </CmsProvider>
       </body>
     </html>
   );

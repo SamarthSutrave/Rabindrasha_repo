@@ -31,3 +31,9 @@ yarn-error.log*
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Runtime Data & Local Uploads
+/data/
+/public/uploads/
+site.zip
+

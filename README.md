@@ -1,115 +1,90 @@
-# Rabindra Sah — Premium Animated Personal Brand Website
+# Rabindra Sah — Executive Personal Brand Platform
 > **Engineering Ideas. Enabling Innovation. Shaping the Future.**
 
-A state-of-the-art, high-performance personal platform for **Rabindra Sah**, Chief Engineer and Technology Leader with over three decades of distinguished leadership across automotive engineering, product development, manufacturing, and digital transformation.
+Full-stack responsive executive platform for **Rabindra Sah**, Chief Technology Officer at the **Indian Register of Shipping**, with over three decades of leadership across maritime digitalization, automotive engineering, product development, manufacturing, and enterprise transformation.
 
 ---
 
-## 💎 Design Direction & Brand Strategy
+## Key Capabilities & Sections
 
-Inspired by the executive digital identities of global technology pioneers (NVIDIA, Andrew Ng, Stanford HAI), this redesign combines executive authority, sophisticated typography, subtle Three.js 3D interaction, and editorial clarity:
-
-- **Midnight Navy & Deep Blue Palette**: Midnight Navy (`#101C33`), Deep Blue (`#142944`), Ocean Blue (`#176B87`), Technology Teal (`#20B7B0`), Innovation Violet (`#8065D8`), Achievement Gold (`#E3A64B`), Brand White (`#F5F7FA`), Light Editorial Background (`#F3F6F9`).
-- **Interactive 3D Engineering Hero**: Lightweight, hardware-accelerated Three.js canvas featuring a rotating digital globe, connected technology nodes, wireframe structures, pulsing equatorial orbits, and interactive cursor inertia with reduced-motion fallback.
-- **Editorial 4-Pillar Philosophy**: Visual storytelling anchored in the central brand philosophy:
-  - **COLLABORATE**: Cross-functional team alignment, client partnership, enterprise co-innovation.
-  - **SHARE**: Knowledge transfer, technical mentorship, product lifecycle lessons.
-  - **LEARN**: Continuous technical curiosity (BITS Pilani M.Tech, DGCA Remote Pilot Licence).
-  - **EXPERIENCE**: Grounding strategy in 30+ years of physical and digital execution.
-- **Interactive Professional Timeline**: Expandable milestone cards with animated SVG connecting lines, technology tags, and explicit audit status badges.
-- **Factual Integrity & Content Audit**: An interactive verification modal that monitors all biographical, career, and research claims against source archive records.
-
----
-
-## 🛠️ Technology Stack
-
-- **Framework**: Next.js 14 (App Router)
-- **Language**: TypeScript 5.6
-- **Styling**: Tailwind CSS 3.4 with custom executive palette & typography extensions
-- **3D Interaction**: Three.js (Optimized WebGL Canvas with device pixel ratio clamping)
-- **Icons**: Lucide React
-- **Animations**: Framer Motion & CSS Keyframes (marquee, glow, float, shimmer)
-- **Direct Engagement**: Verified WhatsApp API (`NEXT_PUBLIC_WHATSAPP_NUMBER`) & validated enquiry forms
+- **Full-Width Responsive Executive Design**: Utilizes 95% desktop viewport width (`max-w-[1800px]`), preserving the Midnight Navy, Deep Blue, Ocean Blue, Technology Teal, Innovation Violet, and Achievement Gold visual identity, Three.js interactive hero globe, and smooth keyframe/Framer Motion animations.
+- **Grouped Header Dropdowns**: Compact top bar organizing **Home**, **About**, **Career** (Experience, Education, Roles & Affiliations), **Expertise** (Projects, Technology Competencies, Certifications), **Engagements** (Events & Speaking, Achievements, Games & Sports), **Insights** (Blogs, Articles & Publications, News, LinkedIn Insights), **Gallery** (Video Showcase, Unified Media Gallery), and **Let's Connect**.
+- **Updated Career & Roles**:
+  - **Chief Technology Officer** — Indian Register of Shipping (`03/2024 – Present`, Mumbai, On-site)
+  - **Advisory Board & Management Team** — Centre of Excellence in Maritime and Shipbuilding (CEMS) (`12/2022 – Present`, India, Hybrid)
+  - **Chief Engineer – Strategic Projects** — Tata Technologies (27-year cumulative career, `04/1997 – 03/2024`)
+  - **Senior Engineer – Design and Development** — Tata Motors
+- **Ordered YouTube Video Showcase (`/videos` & Homepage)**: Paste any YouTube URL (`watch`, `youtu.be`, `shorts`, `live`, or `embed`) in `/admin`; videos appear as ordered small thumbnail cards and expand into an inline `youtube-nocookie.com` modal player directly on the site without redirecting away to YouTube.
+- **Media Lightbox & Unified Gallery**: Multi-photograph and optional video support across sections, automatically aggregated and deduplicated into a filterable Unified Media Gallery (by section, media type, and year).
+- **MM/YYYY Formatting & Latest-First Sorting**: Consistent `MM/YYYY` formatting and chronological descending sorting across Experience, Roles, Events, Sports, Insights, Projects, Videos, and Achievements.
+- **Full-CRUD Admin Panel (`/admin`)**: Authenticated dashboard backed by Supabase PostgreSQL + Storage (or filesystem fallback) to create, edit, reorder, upload media, publish/unpublish, and delete entries across Videos, Blogs/Insights, Events, Sports, Roles, Experience, Education, Projects, Certifications, Achievements, Brand Copy, Booked Appointments, and Calendar availability.
+- **Real Email Contact Delivery (`/api/contact`)**: Server-side validated enquiry form with honeypot, timing check, IP rate limiting, and Nodemailer SMTP or Resend email delivery.
+- **Appointment Slot Booking (`/api/bookings`)**: Time-zone aware slot availability, past-date and double-booking prevention, optional Google Calendar bi-directional sync, `.ics` calendar invites, confirmation emails, rescheduling, and cancellation.
 
 ---
 
-## 📁 Project Structure
+## Environment Configuration (`.env.local` or Hosting Dashboard)
 
-```
-rabindra-sah-brand/
-├── .env.local                     # Verified WhatsApp number & environment config
-├── package.json                   # Dependencies & scripts
-├── tailwind.config.ts             # Custom palette: midnight, ocean, techteal, violet, gold
-├── tsconfig.json                  # TypeScript compiler settings
-├── src/
-│   ├── app/
-│   │   ├── layout.tsx             # Root layout with SEO OpenGraph metadata & fonts
-│   │   ├── page.tsx               # Master homepage bringing together all 11 sections
-│   │   ├── not-found.tsx          # Custom executive 404 page
-│   │   ├── about/page.tsx         # Dedicated About & Brand Pillars route
-│   │   ├── experience/page.tsx    # Dedicated Career Timeline route
-│   │   ├── education/page.tsx     # Dedicated BITS Pilani & NIT Patna route
-│   │   ├── projects/page.tsx      # Dedicated Unreal AV Simulation route
-│   │   ├── expertise/page.tsx     # Dedicated Domain & Technology Grid route
-│   │   ├── certifications/page.tsx# Dedicated DGCA Remote Pilot route
-│   │   ├── achievements/page.tsx  # Dedicated Milestones & Capabilities route
-│   │   ├── insights/page.tsx      # Dedicated LinkedIn Insights route
-│   │   └── contact/page.tsx       # Dedicated Executive Enquiry & Meeting route
-│   ├── components/
-│   │   ├── Navbar.tsx             # Sticky navigation with audit pill & mobile drawer
-│   │   ├── Hero3DCanvas.tsx       # Three.js 3D digital globe & technology nodes
-│   │   ├── Hero.tsx               # Cinematic hero, real portrait, CTAs, ticker
-│   │   ├── BrandPillars.tsx       # Collaborate, Share, Learn, Experience
-│   │   ├── Timeline.tsx           # Vertical career timeline with expandable cards
-│   │   ├── EducationCard.tsx      # Academic credentials & collegiate topper honors
-│   │   ├── ProjectShowcase.tsx    # Unreal Engine autonomous vehicle simulation
-│   │   ├── TechnologyGrid.tsx     # Verified domains & contextual ARC overview
-│   │   ├── CertificationCard.tsx  # DGCA Remote Pilot Licence with privacy ID toggle
-│   │   ├── AchievementsSection.tsx# Verified milestones, Industry 4.0 program
-│   │   ├── LinkedInFeed.tsx       # LinkedIn professional insights & connect CTA
-│   │   ├── ContactSection.tsx     # Validated enquiry form & meeting scheduler
-│   │   ├── FloatingWhatsApp.tsx   # Verified WhatsApp button with prefilled message
-│   │   ├── Footer.tsx             # Executive footer, newsletter & social links
-│   │   └── VerificationNoticeModal.tsx # Transparency & client sign-off drawer
-│   ├── data/
-│   │   └── profileData.ts         # Complete factual dataset with audit flags
-│   └── lib/
-│       └── utils.ts               # Classname merge utilities
+Copy `.env.example` to `.env.local` and configure required server-side secrets:
+
+```env
+NEXT_PUBLIC_SITE_URL=https://rabindrasah.com
+NEXT_PUBLIC_WHATSAPP_NUMBER=917488173678
+
+# Real Email Delivery (Required for Contact Form & Booking Confirmations)
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-16-char-app-password
+SMTP_FROM="Rabindra Sah Website <your-email@gmail.com>"
+CONTACT_RECIPIENT_EMAIL=rabindra-email@domain.com
+
+# Optional Alternative: Resend API
+# RESEND_API_KEY=re_xxxxxxxxx
+
+# Optional Google Calendar API Sync (Service Account)
+# GOOGLE_CALENDAR_ID=primary
+# GOOGLE_SERVICE_ACCOUNT_EMAIL=service-account@project.iam.gserviceaccount.com
+# GOOGLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
+
+# CMS Admin Security (Required for /admin login)
+CMS_ADMIN_PASSWORD=choose-a-strong-password
+CMS_AUTH_SECRET=random-64-char-secret
+
+# Supabase Database & Media Storage (Primary Persistent Production Store)
+SUPABASE_URL=https://your-project-ref.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
+SUPABASE_STORAGE_BUCKET=media
+
+# Optional Alternative Serverless KV (Fallback if Supabase is not configured)
+# KV_REST_API_URL=https://...
+# KV_REST_API_TOKEN=...
 ```
 
 ---
 
-## 🔒 Content Verification & Audit Protocol
+## Supabase Database & Storage Setup
 
-In accordance with strict client briefing rules, this platform enforces a 100% factual policy:
-1. **No Hallucinated Data**: No missing employment dates or invented credentials.
-2. **Flagged for Sign-Off**:
-   - `Chief Engineer – Strategic Projects at Tata Technologies`: Flagged to confirm current designation and active dates.
-   - `Tata Motors Senior Engineer`: Flagged for exact calendar years.
-   - `Unreal Engine AV Simulation Project`: Flagged for current status and personal contribution breakdown.
-   - `Patents & Publications`: Section structure created; specific patent numbers and citations held until client sign-off.
-   - `DGCA Credential ID`: Public display protected by consent toggle (`IG22BLD0105101 PC05220000027`).
-   - `Unsupported Counters`: Legacy homepage counters (`120+`, `18`, `85%`, `200+`, `100%`) excluded to protect credibility.
+1. Create a Supabase project (or open your existing one).
+2. Open the **SQL Editor** in Supabase and run the entire contents of [`supabase/schema.sql`](./supabase/schema.sql).
+   - This creates the `public.site_store` table (with RLS enabled for `service_role`) and creates a public `media` storage bucket for uploaded photos/videos.
+3. In **Project Settings -> API**, copy:
+   - **Project URL** -> `SUPABASE_URL`
+   - **service_role secret key** -> `SUPABASE_SERVICE_ROLE_KEY` (keep strictly server-side; never expose as `NEXT_PUBLIC_*`)
+4. Add those variables along with `CMS_ADMIN_PASSWORD` and `CMS_AUTH_SECRET` to `.env.local` (for local runs) or your hosting provider's Environment Variables (Vercel / Render / Railway).
 
 ---
 
-## 🚀 Getting Started
+## Local Verification & Production Hosting
 
-### 1. Set Active Workspace
-In your editor / IDE, open or set the workspace folder to:
-```
-C:\Users\Dell\.gemini\antigravity\scratch\rabindra-sah-brand
-```
-
-### 2. Development Server
-Run the local dev server:
 ```bash
-npm run dev
-```
-Open [http://localhost:3000](http://localhost:3000) to view the live website.
-
-### 3. Production Build
-```bash
+npm install
 npm run build
 npm run start
 ```
+
+### Recommended Hosting Platforms (Full-Stack Next.js 14)
+Because this platform includes server-side API routes (`/api/contact`, `/api/bookings`, `/api/cms`, `/api/media/upload`) for secure email credentials, booking conflict checks, and Supabase CMS persistence, deploy to a **Next.js-capable host**:
+- **Vercel** (`vercel deploy --prod`) with `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `CMS_ADMIN_PASSWORD` configured for full database and uploaded media persistence across serverless invocations.
+- **Render / Railway / Docker / VPS** running `npm run build && npm run start` (uses Supabase when configured, or falls back to local JSON persistence in `./data/` and uploads in `./public/uploads/`).

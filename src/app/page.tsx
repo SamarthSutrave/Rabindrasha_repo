@@ -1,68 +1,48 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { BrandPillars } from "@/components/BrandPillars";
 import { Timeline } from "@/components/Timeline";
 import { EducationSection } from "@/components/EducationCard";
+import { RolesAffiliationsSection } from "@/components/RolesAffiliationsSection";
 import { ProjectShowcase } from "@/components/ProjectShowcase";
 import { TechnologyGrid } from "@/components/TechnologyGrid";
 import { CertificationSection } from "@/components/CertificationCard";
+import { EventsSection } from "@/components/EventsSection";
 import { AchievementsSection } from "@/components/AchievementsSection";
-import { LinkedInSection } from "@/components/LinkedInFeed";
+import { GamesSportsSection } from "@/components/GamesSportsSection";
+import { InsightsSection } from "@/components/InsightsSection";
+import { VideoGallerySection } from "@/components/VideoGallerySection";
+import { UnifiedGallerySection } from "@/components/UnifiedGallerySection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
-import { VerificationNoticeModal } from "@/components/VerificationNoticeModal";
 
 export default function HomePage() {
-  const [auditModalOpen, setAuditModalOpen] = useState(false);
-
   return (
     <div className="flex flex-col min-h-screen">
-      {/* Sticky Executive Navigation */}
-      <Navbar onOpenAudit={() => setAuditModalOpen(true)} />
+      <Navbar />
 
       <main className="flex-1">
-        {/* Cinematic 3D Hero */}
-        <Hero onOpenAudit={() => setAuditModalOpen(true)} />
-
-        {/* 4 Pillars: Collaborate, Share, Learn, Experience & Authentic Bio */}
+        <Hero />
         <BrandPillars />
-
-        {/* Critical Experience Timeline */}
-        <Timeline onOpenAudit={() => setAuditModalOpen(true)} />
-
-        {/* Distinctive Education History */}
+        <Timeline />
         <EducationSection />
-
-        {/* Featured Unreal AV Simulation Project Portfolio */}
-        <ProjectShowcase onOpenAudit={() => setAuditModalOpen(true)} />
-
-        {/* Domain & Technology Grid + Contextual ARC */}
+        <RolesAffiliationsSection />
+        <ProjectShowcase />
         <TechnologyGrid />
-
-        {/* Official DGCA Remote Pilot Certification */}
         <CertificationSection />
-
-        {/* Achievements, Capabilities & Patent Framework */}
-        <AchievementsSection onOpenAudit={() => setAuditModalOpen(true)} />
-
-        {/* LinkedIn Curated Insights & Feed */}
-        <LinkedInSection />
-
-        {/* Contact & Consultation Scheduling */}
+        <EventsSection />
+        <AchievementsSection />
+        <GamesSportsSection />
+        <InsightsSection />
+        <VideoGallerySection />
+        <UnifiedGallerySection />
         <ContactSection />
       </main>
 
-      {/* Executive Footer */}
-      <Footer onOpenAudit={() => setAuditModalOpen(true)} />
-
-      {/* Factual Integrity & Audit Verification Modal */}
-      <VerificationNoticeModal
-        isOpen={auditModalOpen}
-        onClose={() => setAuditModalOpen(false)}
-      />
+      <Footer />
     </div>
   );
 }
